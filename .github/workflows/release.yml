@@ -1,9 +1,5 @@
 name: Build & Publish Signed Termux:X11 Release
 
-# Builds the sharedUid Termux:X11 APK signed with AntiGem's release certificate, plus the
-# matching companion package, and publishes them as a GitHub release.
-# Works only with AntiGem's "termux shared UID" APK (com.termux, sharedUserId com.termux).
-
 on:
   push:
     branches:
@@ -108,25 +104,6 @@ jobs:
           tag_name: ${{ steps.version.outputs.tag }}
           target_commitish: ${{ steps.version.outputs.sha }}
           name: AntiGem Termux:X11 v${{ steps.version.outputs.version_name }}
-          body: |
-            Termux:X11 (sharedUid variant) signed with the AntiGem release certificate.
-
-            Works only with AntiGem's termux shared UID APK (`antiGem-termux-shared-*.apk`).
-            It runs inside AntiGem's process, so Android does not slow down or kill the
-            X server and desktop while you are looking at it.
-
-            Install:
-            1. Install `antigem-termux-x11-sharedUid.apk`.
-            2. In AntiGem's terminal: `pkg install x11-repo`, then
-               `dpkg -i antigem-termux-x11-*-all.deb` (or `apt install ./antigem-termux-x11-*-all.deb`).
-            3. `pkg install xfce` and run `termux-x11 :0 -xstartup xfce4-session`.
-
-            Do not install `termux-x11-nightly` from x11-repo: its loader only accepts the
-            official Termux:X11 signature.
-
-            - Version: v${{ steps.version.outputs.version_name }}
-            - Built from commit: ${{ steps.version.outputs.sha }}
-            - SHA256 checksums: see `checksums-sha256.txt`
           draft: false
           prerelease: false
           files: release_output/*
